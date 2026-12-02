@@ -1,0 +1,24 @@
+GOLDCHEATS — SITE DE RESGATE DE KEYS
+
+COMPORTAMENTO
+- Consulta as Keys disponíveis no Firebase Realtime Database.
+- Se a Key fixa estiver ativa em /settings/fixedKey, entrega a mesma Key sem consumir o estoque normal.
+- No resgate normal, uma transação atômica remove a Key do nó /keys, evitando que dois visitantes recebam o mesmo código.
+- O painel administrativo recebe as alterações do estoque em tempo real.
+- A Key entregue fica guardada na sessão atual do navegador para evitar um novo consumo ao atualizar a página.
+- O retorno após o encurtador depende do suporte do Alpha Rede ao parâmetro return_url.
+
+ARQUIVOS
+- index.html: página de resgate.
+- firebase-config.js: configuração do Firebase.
+- firebase-realtime-rules.json: regras de exemplo para o Realtime Database.
+- goldcheats-logo.jpg: logo utilizada na página e no ícone do navegador.
+
+FIREBASE
+Realtime Database configurado: https://goldcheats-gerador-default-rtdb.firebaseio.com
+O site de resgate e o Painel ADM devem usar a mesma configuração Firebase.
+
+Atenção: somente a databaseURL foi substituída. apiKey, authDomain, projectId e appId foram mantidos do ZIP original. Se o banco informado pertencer a outro projeto Firebase, atualize também esses quatro campos com os dados do app Web desse mesmo projeto, em Configurações do projeto > Seus apps.
+
+SEGURANÇA
+As regras incluídas permitem leitura e escrita públicas, e o painel não possui login administrativo. Não publique em produção com essas permissões. Configure Firebase Authentication e regras restritas ou transfira operações administrativas para um backend confiável.
